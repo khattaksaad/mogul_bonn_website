@@ -32,9 +32,8 @@ const Datenschutz = () => {
         <p>Wenn Sie über unser Online-System einen Tisch reservieren, erheben wir personenbezogene Daten, die für die Bearbeitung Ihrer Reservierung notwendig sind. Dazu gehören insbesondere Ihr <strong>Name, Ihre E-Mail-Adresse und Ihre Telefonnummer</strong>. Diese Daten werden ausschließlich zur Verwaltung Ihrer Reservierung, für eventuelle Rückfragen sowie zur Zusendung einer Bestätigung per E-Mail genutzt.</p>
         <p>Ihre Reservierungsdaten werden in unserer Datenbank gespeichert und nicht ohne Ihre ausdrückliche Zustimmung an Dritte weitergegeben. Die Datenverarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, der die Verarbeitung von Daten zur Erfüllung eines Vertrags oder vorvertraglicher Maßnahmen gestattet.</p>
 
-        <h3 style={{ marginTop: '20px' }}>Online-Bestellungen (GloriaFood)</h3>
-        <p>Für die Abwicklung von Online-Bestellungen zur Abholung oder Lieferung nutzen wir den externen Dienstleister GloriaFood (Oracle). Wenn Sie über unsere Website Essen bestellen, werden die von Ihnen eingegebenen Daten (wie Name, Adresse, Telefonnummer, E-Mail und Bestelldetails) direkt an GloriaFood übermittelt und dort verarbeitet, um Ihre Bestellung auszuführen.</p>
-        <p>Weitere Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerklärung von GloriaFood/Oracle: <a href="https://www.oracle.com/legal/privacy/services-privacy-policy.html" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>Oracle Privacy Policy</a>.</p>
+        <h3 style={{ marginTop: '20px' }}>Online-Bestellungen &amp; Gutscheine</h3>
+        <p>Für die Abwicklung von Online-Bestellungen zur Abholung oder Lieferung sowie für den Kauf von Geschenkgutscheinen leiten wir Sie auf unsere externen Bestell- und Gutscheinportale (bestell.jetzt bzw. leaf-order.eu) weiter. Wenn Sie dort eine Bestellung aufgeben oder einen Gutschein erwerben, werden die von Ihnen eingegebenen Daten (wie Name, Adresse, Telefonnummer, E-Mail und Bestelldetails) über das jeweilige Portal verarbeitet, um Ihre Bestellung auszuführen.</p>
       </div>
     </div>
   );

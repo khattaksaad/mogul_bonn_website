@@ -181,14 +181,24 @@ export default function Home() {
 
           <div className="hero-actions">
             <Link to="/speisekarte" className="btn btn-gold">Speisekarte</Link>
-            <button
-              className="glf-button btn btn-gold"
-              data-glf-cuid=""
-              data-glf-ruid="8f4c63b5-308c-432e-990b-057b82f2697c"
+            <a
+              href="https://bestell.jetzt/mogul"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-gold"
               aria-label="Online bestellen"
             >
               Online Bestellen
-            </button>
+            </a>
+            <a
+              href="https://leaf-order.eu/m/mogul-gutscheine"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              aria-label="Gutscheine kaufen"
+            >
+              Gutscheine
+            </a>
             <Link to="/reservieren" className="btn btn-outline" aria-label="Tisch reservieren">
               Reservierung
             </Link>

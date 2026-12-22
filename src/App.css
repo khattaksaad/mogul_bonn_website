@@ -233,6 +233,10 @@ ul {
 
 /* Filled gold "Bestellen" button */
 .nav-cta-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   font-family: var(--font-display);
   font-size: 0.78rem;
   letter-spacing: 0.2em;

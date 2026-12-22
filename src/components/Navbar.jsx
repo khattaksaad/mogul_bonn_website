@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
-const RUID = '8f4c63b5-308c-432e-990b-057b82f2697c';
+const ORDER_URL = 'https://bestell.jetzt/mogul';
+const GIFT_CARD_URL = 'https://leaf-order.eu/m/mogul-gutscheine';
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,29 +26,6 @@ function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  // Re-bind GloriaFood widget after React renders
-  useEffect(() => {
-    const bindGloriaFood = () => {
-      if (typeof window.glfBindButtons === 'function') {
-        window.glfBindButtons();
-      }
-    };
-    
-    // Try binding immediately
-    bindGloriaFood();
-    
-    // The GloriaFood script loads asynchronously. We poll a few times
-    // to ensure the buttons are bound once the script is ready,
-    // and also to catch any dynamically loaded components.
-    const intervalId = setInterval(bindGloriaFood, 500);
-    const timeoutId = setTimeout(() => clearInterval(intervalId), 5000);
-    
-    return () => {
-      clearInterval(intervalId);
-      clearTimeout(timeoutId);
-    };
-  }, [location.pathname]);
-
   return (
     <nav className={`navbar${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
       <div className="container nav-inner">
@@ -58,20 +36,29 @@ function Navbar() {
           <Link to="/speisekarte" className="nav-link">Speisekarte</Link>
           <Link to="/galerie" className="nav-link">Galerie</Link>
           <Link to="/catering" className="nav-link">Catering</Link>
+          <a
+            href={GIFT_CARD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link"
+          >
+            Gutscheine
+          </a>
           <Link to="/kontakt" className="nav-link">Kontakt</Link>
         </div>
 
         {/* CTA buttons */}
         <div className="nav-actions">
-          {/* Online Order → triggers GloriaFood ordering popup */}
-          <button
-            className="glf-button nav-cta-order"
-            data-glf-cuid=""
-            data-glf-ruid={RUID}
+          {/* Online Order → forwards to bestell.jetzt */}
+          <a
+            href={ORDER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-cta-order"
             aria-label="Online bestellen"
           >
             Bestellen
-          </button>
+          </a>
 
           {/* Table Reservation */}
           <Link

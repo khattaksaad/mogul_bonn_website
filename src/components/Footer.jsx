@@ -23,6 +23,8 @@ function Footer() {
             <ul>
               <li><Link to="/">Home</Link></li>
               <li><Link to="/speisekarte">Speisekarte</Link></li>
+              <li><a href="https://bestell.jetzt/mogul" target="_blank" rel="noopener noreferrer">Online Bestellen</a></li>
+              <li><a href="https://leaf-order.eu/m/mogul-gutscheine" target="_blank" rel="noopener noreferrer">Gutscheine</a></li>
               <li><Link to="/galerie">Galerie</Link></li>
               <li><Link to="/catering">Catering</Link></li>
               <li><Link to="/kontakt">Kontakt</Link></li>

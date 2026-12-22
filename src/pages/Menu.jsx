@@ -127,43 +127,26 @@ export default function Menu() {
   const [animKey, setAnimKey] = useState(0);
   const [showChoiceModal, setShowChoiceModal] = useState(true);
   const tabsRef = useRef(null);
-  const orderBtnRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Bind GloriaFood script and handle action query parameters
+  const ORDER_URL = 'https://bestell.jetzt/mogul';
+  const GIFT_CARD_URL = 'https://leaf-order.eu/m/mogul-gutscheine';
+
+  // Handle action query parameters
   useEffect(() => {
-    const bindGloriaFood = () => {
-      if (typeof window.glfBindButtons === 'function') {
-        window.glfBindButtons();
-      }
-    };
-
-    bindGloriaFood();
-    const intervalId = setInterval(bindGloriaFood, 500);
-    const timeoutId = setTimeout(() => clearInterval(intervalId), 3000);
-
     const searchParams = new URLSearchParams(location.search);
     const action = searchParams.get('action') || searchParams.get('direct');
 
     if (action === 'order') {
       setShowChoiceModal(false);
-      const triggerTimeout = setTimeout(() => {
-        if (orderBtnRef.current) orderBtnRef.current.click();
-      }, 500);
-      return () => {
-        clearInterval(intervalId);
-        clearTimeout(timeoutId);
-        clearTimeout(triggerTimeout);
-      };
+      window.location.href = ORDER_URL;
+    } else if (action === 'gift' || action === 'gutschein' || action === 'gutscheine') {
+      setShowChoiceModal(false);
+      window.location.href = GIFT_CARD_URL;
     } else if (action === 'reserve') {
       navigate('/reservieren');
     }
-
-    return () => {
-      clearInterval(intervalId);
-      clearTimeout(timeoutId);
-    };
   }, [location.search, navigate]);
 
   const changeCategory = (cat) => {
@@ -211,15 +194,24 @@ export default function Menu() {
             Bestellen Sie Ihre Lieblingsgerichte direkt online zur Abholung oder Lieferung.
           </p>
           <div className="menu-hero-actions" style={{ marginTop: '1.5rem' }}>
-            <button
-              ref={orderBtnRef}
-              className="glf-button btn btn-gold"
-              data-glf-cuid=""
-              data-glf-ruid="8f4c63b5-308c-432e-990b-057b82f2697c"
+            <a
+              href={ORDER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-gold"
               aria-label="Online bestellen"
             >
               Jetzt Online Bestellen 🛒
-            </button>
+            </a>
+            <a
+              href={GIFT_CARD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              aria-label="Gutscheine kaufen"
+            >
+              Gutscheine 🎁
+            </a>
           </div>
         </div>
       </section>
@@ -255,14 +247,24 @@ export default function Menu() {
               <div className="legend-item" title="Scharf / Pikant">
                 <ChiliIcon /> <span>Scharf</span>
               </div>
-              <button
-                className="glf-button btn btn-gold menu-inline-order-btn"
-                data-glf-cuid=""
-                data-glf-ruid="8f4c63b5-308c-432e-990b-057b82f2697c"
+              <a
+                href={ORDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-gold menu-inline-order-btn"
                 aria-label="Online bestellen"
               >
                 Bestellen 🛒
-              </button>
+              </a>
+              <a
+                href={GIFT_CARD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline menu-inline-order-btn"
+                aria-label="Gutscheine kaufen"
+              >
+                Gutscheine 🎁
+              </a>
             </div>
             <span className="menu-section-count">{items.length} Gerichte</span>
           </div>
@@ -328,22 +330,33 @@ export default function Menu() {
                 </div>
               </Link>
 
-              <button 
-                type="button"
+              <a
+                href={ORDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="qr-choice-btn btn-order"
-                onClick={() => {
-                  setShowChoiceModal(false);
-                  if (orderBtnRef.current) {
-                    orderBtnRef.current.click();
-                  }
-                }}
+                onClick={() => setShowChoiceModal(false)}
               >
                 <span className="qr-choice-icon" role="img" aria-label="Bestellen">🛒</span>
                 <div className="qr-choice-btn-text">
                   <strong>Online bestellen</strong>
-                  <small>Abholung &amp; Lieferung via GloriaFood</small>
+                  <small>Abholung &amp; Lieferung direkt online</small>
                 </div>
-              </button>
+              </a>
+
+              <a
+                href={GIFT_CARD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="qr-choice-btn btn-gift"
+                onClick={() => setShowChoiceModal(false)}
+              >
+                <span className="qr-choice-icon" role="img" aria-label="Gutscheine">🎁</span>
+                <div className="qr-choice-btn-text">
+                  <strong>Gutscheine</strong>
+                  <small>Geschenkgutscheine online kaufen</small>
+                </div>
+              </a>
             </div>
           </div>
         </div>
